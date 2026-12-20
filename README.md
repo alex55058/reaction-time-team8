@@ -14,7 +14,7 @@ Website: https://reaction-time-team8.streamlit.app
 3. Practice Effect: Participants will complete the task faster with each successive attempt due to practice, with the greatest improvement occurring during the first few attempts.
 
 ## Experiment protocol
-- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. All three of us used the same computer (Alex's) and the same browser.
+- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. Alex and Lukasz used the same computer (Alex's) and the same browser. Dzmitry did his 60 attempts on his own laptop (in Chrome).
 - Each person: 2 hands × 2 conditions × 15 attempts = **60 measurements**, in **4 blocks of 15**.
 - Distraction = somebody talks to you (asks questions, in the room or on a call) during the whole block. Silence = nobody talks.
 - **The block order is different for each person**, so that practice does not always help the same hand or condition:
@@ -23,10 +23,10 @@ Website: https://reaction-time-team8.streamlit.app
 |---|---|---|---|---|
 | Alex | dominant, silence | dominant, distraction | other, silence | other, distraction |
 | Lukasz | other, distraction | other, silence | dominant, distraction | dominant, silence |
-| Dzmitru | other, silence | other, distraction | dominant, silence | dominant, distraction |
+| Dzmitry | other, silence | other, distraction | dominant, silence | dominant, distraction |
 
 - **What went differently for Lukasz:** his first try, on his own computer, had missing and duplicated screenshots, so we did not use it and he did all 4 blocks again on Alex's computer. The order he really did them in was: block 4, 1, 2, 3, and he did no separate practice clicks before block 4.
-- **Dzmitru, block 1:** he did 20 attempts by mistake. We kept the first 15, by order, not by value.
+- **What went differently for Dzmitry:** he is left-handed, so his dominant hand is the left one. He measured on his own laptop, not Alex's. He also took screenshots of the "average" screens, and in the distraction blocks a few attempts have no screenshot: 683, 585, 684 (block 2) and 611, 335 (block 4), plus the averages 230 (block 1) and 367 (block 4). These numbers are from the notes he wrote during the test. In block 2 the average of the first round is missing, so the 5th time of that round is unknown and the cell is empty. In blocks 2 and 4 he did a few more attempts than 15; we kept the first 15, by order, not by value. His first screenshot (252 ms) was taken before block 1 started and is not in the data.
 - An early click ("Too soon!") is written as `x` and counts as one of the 15 attempts.
 - After every 5 valid attempts the site shows only their average, not the 5th time. We calculate it: 5th time = 5 × average - the sum of the other 4 (exact to about 2-3 ms, because the average is rounded).
 - Plan: 5 practice clicks before the first block, with the same hand (not recorded in the data).
@@ -34,7 +34,7 @@ Website: https://reaction-time-team8.streamlit.app
 
 ## Data
 `data/reaction_times.csv` - one row per measurement: `person, hand, condition, block, attempt (1-15), time_ms`.
-Collected by us on 20.12.2026: 180 attempts (3 people × 60), 5 of them early clicks, so 175 valid times.
+Collected by us on 20.12.2026: 180 attempts (3 people × 60), 3 of them early clicks and 1 unknown time, so 176 valid times.
 
 ## Cleaning (`load_data()` in tools.py)
 - Text → lower case without spaces; `time_ms` → a number (empty cells and typos are removed).
@@ -54,7 +54,7 @@ Collected by us on 20.12.2026: 180 attempts (3 people × 60), 5 of them early cl
 |---|---|
 | Alex | GitHub repository and website (with Claude), measured own 60 reaction times |
 | Lukasz | prompts for the AI, measured own 60 reaction times |
-| Dzmitru | prompts for the AI, measured own 60 reaction times |
+| Dzmitry | prompts for the AI, measured own 60 reaction times, checked his data against the screenshots |
 
 ## AI log
 | Tool | What we asked | What was wrong / what we changed |
