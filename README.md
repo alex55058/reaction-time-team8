@@ -57,6 +57,16 @@ We collected 175 valid reaction times, with an average of 314 ms. Using the non-
 - The sample is small (175 valid times), so small differences are hard to detect.
 - Both p-values are above 0.05, so the hand and distraction effects are not proven. The measured differences could be chance.
 - The models beat the baseline by less than 2 ms on average, so they add little predictive value.
+
+## Future work
+
+- Collect data from more people and more attempts, so that small differences are easier to detect.
+- Try other kinds of distraction (noise, a phone) instead of only someone talking.
+- Test the practice effect more closely, since our Results only report hand and distraction.
+
+  ## Conclusion
+
+Our question was what changes a person's reaction time. Distraction had the larger effect (+14.6 ms) and the non-dominant hand the smaller one (+4.4 ms), but neither difference was statistically significant, so our data does not prove that either one changes reaction time. A larger sample would be needed to tell a small real effect from chance.
   
 ## Who did what
 | Member (first name) | What |
