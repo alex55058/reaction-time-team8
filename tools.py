@@ -15,15 +15,29 @@ TARGET = "time_ms"
 
 
 def load_data(path=DATA_FILE, return_report=False):
-    """Read the raw measurements, clean them, return one clean table (one row = one measurement).
+    """Load the raw CSV and clean it, counting everything that gets removed.
 
     Steps (each one is counted in the report):
-        1. read the CSV and keep only our 6 columns
-        2. text columns: remove spaces, lower case ("Dominant " -> "dominant")
-        3. time_ms -> a number; empty cells / typos ("2O5") -> NaN -> removed
-        4. remove impossible times: < 100 ms (too early) or > 1000 ms (not a reaction)
-        5. new 0/1 columns for the model: other_hand, distraction
+        1. Read the CSV and keep only our 6 columns.
+        2. Clean the text columns: strip spaces and lowercase them
+           ("Dominant " -> "dominant"). Unknown hand or condition values
+           raise an error.
+        3. Convert `time_ms` to a number. Empty cells and typos ("2O5")
+           become NaN and are removed.
+        4. Remove impossible times: below 100 ms (too early) or above
+           1000 ms (not a real reaction).
+        5. Add 0/1 columns for the model: `other_hand` and `distraction`.
 
+    Args:
+        path: path to the CSV file with the raw measurements.
+
+    Raises:
+        ValueError: if `hand` or `condition` contains an unexpected value.
+
+    Returns:
+        The cleaned data and the `report` dict with the row counts
+        (rows_raw, removed_missing, removed_too_fast, removed_too_slow, rows_clean).
+    """
     Args:
         path (str): the raw CSV file
         return_report (bool): if True, also return a dict with how many rows each step removed
