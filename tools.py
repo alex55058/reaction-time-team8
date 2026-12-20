@@ -87,6 +87,9 @@ def paired_test(data, column, a, b):
     Returns:
         dict {"n_pairs", "mean_a", "mean_b", "mean_difference", "t", "p_value"}
     """
+        if column not in ("hand", "condition"):
+        raise ValueError("column must be 'hand' or 'condition'")
+        
     keys = ["person", "condition" if column == "hand" else "hand", "attempt"]
     wide = data.pivot_table(index=keys, columns=column, values=TARGET).dropna()   # one row = one pair
     result = stats.ttest_rel(wide[b], wide[a])
