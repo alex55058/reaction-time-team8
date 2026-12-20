@@ -7,9 +7,11 @@ Website: https://reaction-time-team8.streamlit.app
 **Question:** what changes a person's reaction time - the hand (dominant / other), a distraction, or practice?
 
 **Hypothesis:**
-1. The dominant hand is faster than the other hand.
-2. A distraction (somebody talking to you) makes you slower.
-3. You get a little faster with every attempt (practice), mostly in the first attempts.
+1. Hand Dominance: Participants will complete the task faster using their dominant hand than their non-dominant hand.
+
+2. Distraction: Participants will take longer to complete the task when distracted by someone talking to them compared to when working in silence.
+
+3. Practice Effect: Participants will complete the task faster with each successive attempt due to practice, with the greatest improvement occurring during the first few attempts.
 
 ## Experiment protocol
 - Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. All three of us used the same computer (Alex's) and the same browser.
