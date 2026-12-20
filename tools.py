@@ -97,11 +97,19 @@ def paired_test(data, column, a, b):
 def clt_demo(data, n=5, repeats=1000, seed=0):
     """Central Limit Theorem: single attempts vs the mean of n random attempts, repeated many times.
 
+    Args:
+        data: DataFrame containing the reaction-time column `TARGET`.
+        n: number of attempts averaged in each sample (default 5).
+        repeats: how many samples to draw (default 1000).
+        seed: random seed, so the demo gives the same result every run.
+
     Returns:
         (singles, means): two NumPy arrays of length `repeats`
     """
     rng = np.random.default_rng(seed)
     times = data[TARGET].to_numpy()
+    # Baseline: `repeats` single attempts drawn at random (with replacement)
     singles = rng.choice(times, size=repeats)
+    # Draw `repeats` samples of n attempts each and average every sample
     means = rng.choice(times, size=(repeats, n)).mean(axis=1)
     return singles, means
