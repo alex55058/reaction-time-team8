@@ -20,7 +20,7 @@ st.set_page_config(page_title="Reaction time", page_icon="⏱️")
 
 @st.cache_data                          # read and clean the data ONCE, not on every click
 def get_data():
-    return load_data(return_report=True)          # all 180 rows of data/reaction_times.csv (final version)
+    return load_data(return_report=True)          # all 180 rows of data/reaction_times.csv (final data)
 
 
 @st.cache_resource                      # train the model ONCE
@@ -52,13 +52,13 @@ the dominant hand is faster, a distraction makes us slower, and we get a bit fas
 # ---------------------------------------------------------------- 2. the data (2 min)
 st.header("2️⃣ Our data")
 st.markdown(f"""
-We ran **one experiment**: an online reaction-time test. All three of us used the same computer. Each of us did
+We ran **one experiment**: an online reaction-time test. Alex and Lukasz used the same computer, Dzmitry used his own laptop. Each of us did
 **2 hands × 2 conditions (silence / somebody talking to us) × 15 attempts = 60 measurements**,
 in 4 blocks. **The order of the blocks was different for each person**, so that practice does not
 always help the same hand or condition.
 
 **Cleaning** (`load_data()` in tools.py): {report['rows_raw']} rows in the raw file →
-{report['removed_missing']} not a number (early clicks, written as x), {report['removed_too_fast']} faster than {TOO_FAST_MS} ms
+{report['removed_missing']} not a number (early clicks written as x, or a missing time), {report['removed_too_fast']} faster than {TOO_FAST_MS} ms
 (clicked before the signal), {report['removed_too_slow']} slower than {TOO_SLOW_MS} ms (missed the signal) →
 **{report['rows_clean']} clean measurements**.
 """)
@@ -100,11 +100,11 @@ st.markdown(f"""
 **Test 1 - paired t-test, dominant vs other hand.** We compare each attempt with the attempt of the **same person,
 same condition, same attempt number** with the other hand ({hand_test['n_pairs']} pairs).
 H₀: the mean difference is 0 ms. The other hand is on average **{hand_test['mean_difference']:+.1f} ms**,
-p-value = **{hand_test['p_value']:.3f}** → {"the hand **does** change the reaction time (p < 0.05)." if hand_test['p_value'] < 0.05 else "we **cannot** say that the hand changes the reaction time (p ≥ 0.05)."}
+p-value = **{'< 0.001' if hand_test['p_value'] < 0.001 else f"{hand_test['p_value']:.3f}"}** → {"the hand **does** change the reaction time (p < 0.05)." if hand_test['p_value'] < 0.05 else "we **cannot** say that the hand changes the reaction time (p ≥ 0.05)."}
 
 **Test 2 - paired t-test, silence vs distraction** (same person, same hand, same attempt; {cond_test['n_pairs']} pairs).
 H₀: no difference. A distraction changes the time by **{cond_test['mean_difference']:+.1f} ms**,
-p-value = **{cond_test['p_value']:.3f}** → {"the distraction **does** change the reaction time (p < 0.05)." if cond_test['p_value'] < 0.05 else "we **cannot** say that the distraction changes the reaction time (p ≥ 0.05)."}
+p-value = **{'< 0.001' if cond_test['p_value'] < 0.001 else f"{cond_test['p_value']:.3f}"}** → {"the distraction **does** change the reaction time (p < 0.05)." if cond_test['p_value'] < 0.05 else "we **cannot** say that the distraction changes the reaction time (p ≥ 0.05)."}
 """)
 
 st.subheader("Why is the average of 5 attempts more reliable than one attempt?")
@@ -175,7 +175,7 @@ A possible reason: {reason} We have only {len(X_test)} test measurements, so a s
 
 **Is the network overfitting?** It is, if the training loss (dots) keeps going down while the validation loss (line)
 goes up. On our learning curve both losses fall fast in the first 35 epochs. After that the validation loss stays almost
-flat (only a very small rise at the end), so we see **no clear overfitting**. The validation loss is even lower than the
+flat, so we see **no clear overfitting**. The validation loss is even lower than the
 training loss: one reason is Dropout, which is switched on only during training.
 """)
 else:
@@ -194,10 +194,10 @@ st.metric("The model predicts", f"{model.predict(new_row)[0]:.0f} ms")
 st.header("6️⃣ Is our result real?")
 st.markdown(f"""
 - **Limitations of our data:** only **{data['person'].nunique()} people**, all students,
-  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay to every time, but it
-  is the same for all of us, because we used the same computer. Our paired tests compare each person only with themselves.
+  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay to every time, and Dzmitry
+  used a different laptop than Alex and Lukasz, so a part of the difference between people can come from the computer. Our paired tests compare each person only with themselves.
   Lukasz had to measure twice: his first screenshots were incomplete, so we did not use them. His final block order was 4, 1, 2, 3.
-  Dzmitry also measured a set on his own laptop. We do not use it (other computer, some times only from notes), see the README.
+  The distraction effect is very different between people (from about 0 to +162 ms), and some of Dzmitry's times come from his notes.
 - **Limitations of our model:** it only knows 3 things (hand, distraction, attempt). It does not know the person, and it
   assumes practice is a straight line (in reality people improve fast at first, then stop).
 - **What surprised us:** we are slower than we expected: our average reaction time is **{data[TARGET].mean():.0f} ms**.
