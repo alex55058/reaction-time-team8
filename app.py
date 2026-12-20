@@ -20,7 +20,7 @@ st.set_page_config(page_title="Reaction time", page_icon="⏱️")
 
 @st.cache_data                          # read and clean the data ONCE, not on every click
 def get_data():
-    return load_data(return_report=True)
+    return load_data(return_report=True)          # all 180 rows of data/reaction_times.csv
 
 
 @st.cache_resource                      # train the model ONCE
