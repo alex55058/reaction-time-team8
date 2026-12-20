@@ -52,6 +52,12 @@ Collected by us on 20.12.2026: 180 attempts (3 people × 60), 3 of them early cl
 
 We collected 175 valid reaction times, with an average of 314 ms. Using the non-dominant hand added about 4.4 ms (p = 0.628) and the distraction condition added about 14.6 ms (p = 0.154). Both p-values are above 0.05, so we could not show a real effect for either. For prediction, the average error was 51.0 ms for the baseline, 50.3 ms for linear regression and 49.8 ms for Keras, so the models improved only slightly on the baseline.
 
+## Limitations
+
+- The sample is small (175 valid times), so small differences are hard to detect.
+- Both p-values are above 0.05, so the hand and distraction effects are not proven. The measured differences could be chance.
+- The models beat the baseline by less than 2 ms on average, so they add little predictive value.
+  
 ## Who did what
 | Member (first name) | What |
 |---|---|
