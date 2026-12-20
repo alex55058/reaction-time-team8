@@ -34,7 +34,7 @@ def train_model(data):
 data, report = get_data()
 
 st.title("⏱️ What changes your reaction time: the hand, a distraction or practice?")
-st.caption("Final project · Introduction to Python and ML · Team 8: TODO first names only")
+st.caption("Final project · Introduction to Python and ML · Team 8: Alex, Lukasz, Dzmitru")
 
 if len(data) < 40:                      # the sheet is not filled in yet -> a clear message instead of a crash
     st.error(f"Only {len(data)} valid measurements in data/reaction_times.csv - fill in the time_ms column first.")

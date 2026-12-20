@@ -19,9 +19,9 @@ Website: https://reaction-time-team8.streamlit.app
 
 | Person | Block 1 | Block 2 | Block 3 | Block 4 |
 |---|---|---|---|---|
-| Person1 | dominant, silence | dominant, distraction | other, silence | other, distraction |
-| Person2 | other, distraction | other, silence | dominant, distraction | dominant, silence |
-| Person3 | other, silence | other, distraction | dominant, silence | dominant, distraction |
+| Alex | dominant, silence | dominant, distraction | other, silence | other, distraction |
+| Lukasz | other, distraction | other, silence | dominant, distraction | dominant, silence |
+| Dzmitru | other, silence | other, distraction | dominant, silence | dominant, distraction |
 
 - Every attempt is written down, also the bad ones (they are removed later by a rule, not by hand).
 
@@ -45,9 +45,9 @@ Collected by us on TODO date. Minimum 180 measurements (3 people × 60).
 ## Who did what
 | Member (first name) | What |
 |---|---|
-| TODO | |
-| TODO | |
-| TODO | |
+| Alex | TODO |
+| Lukasz | TODO |
+| Dzmitru | TODO |
 
 ## AI log
 | Tool | What we asked | What was wrong / what we changed |
