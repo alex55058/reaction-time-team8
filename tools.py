@@ -30,6 +30,7 @@ def load_data(path=DATA_FILE, return_report=False):
 
     Args:
         path: path to the CSV file with the raw measurements.
+        return_report: if True, also return the report dict.
 
     Raises:
         ValueError: if `hand` or `condition` contains an unexpected value.
@@ -37,16 +38,6 @@ def load_data(path=DATA_FILE, return_report=False):
     Returns:
         The cleaned data and the `report` dict with the row counts
         (rows_raw, removed_missing, removed_too_fast, removed_too_slow, rows_clean).
-    """
-    Args:
-        path (str): the raw CSV file
-        return_report (bool): if True, also return a dict with how many rows each step removed
-
-    Returns:
-        pd.DataFrame (and the report dict if return_report=True)
-
-    Raises:
-        ValueError: if a hand or condition value is not one we know
     """
     raw = pd.read_csv(path)                                          # 1. read
     report = {"rows_raw": len(raw)}
@@ -87,9 +78,9 @@ def paired_test(data, column, a, b):
     Returns:
         dict {"n_pairs", "mean_a", "mean_b", "mean_difference", "t", "p_value"}
     """
-        if column not in ("hand", "condition"):
+    if column not in ("hand", "condition"):
         raise ValueError("column must be 'hand' or 'condition'")
-        
+
     keys = ["person", "condition" if column == "hand" else "hand", "attempt"]
     wide = data.pivot_table(index=keys, columns=column, values=TARGET).dropna()   # one row = one pair
     result = stats.ttest_rel(wide[b], wide[a])
