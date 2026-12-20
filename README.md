@@ -1,0 +1,55 @@
+# What changes your reaction time? (Team 8 · Topic 2)
+
+Final project · Introduction to Python and Machine Learning · Kozminski University
+Website: TODO https://....streamlit.app
+
+## Question and hypothesis (written before collecting the data)
+**Question:** what changes a person's reaction time - the hand (dominant / other), a distraction, or practice?
+
+**Hypothesis:**
+1. The dominant hand is faster than the other hand.
+2. A distraction (a teammate talking to you) makes you slower.
+3. You get a little faster with every attempt (practice), mostly in the first attempts.
+
+## Experiment protocol
+- Test: TODO name and link of the online reaction-time test. Same computer, same browser, same mouse for everybody.
+- Each person: 2 hands × 2 conditions × 15 attempts = **60 measurements**, in **4 blocks of 15**.
+- Distraction = a teammate talks to you (asks questions) during the whole block. Silence = nobody talks.
+- **The block order is different for each person**, so that practice does not always help the same hand or condition:
+
+| Person | Block 1 | Block 2 | Block 3 | Block 4 |
+|---|---|---|---|---|
+| Person1 | dominant, silence | dominant, distraction | other, silence | other, distraction |
+| Person2 | other, distraction | other, silence | dominant, distraction | dominant, silence |
+| Person3 | other, silence | other, distraction | dominant, silence | dominant, distraction |
+
+- Every attempt is written down, also the bad ones (they are removed later by a rule, not by hand).
+
+## Data
+`data/reaction_times.csv` - one row per measurement: `person, hand, condition, block, attempt (1-15), time_ms`.
+Collected by us on TODO date. Minimum 180 measurements (3 people × 60).
+
+## Cleaning (`load_data()` in tools.py)
+- Text → lower case without spaces; `time_ms` → a number (empty cells and typos are removed).
+- Removed: times **< 100 ms** (clicked before the signal - nobody reacts that fast) and **> 1000 ms** (missed the signal).
+
+## Files
+| File | What it is |
+|---|---|
+| `app.py` | the website (Streamlit) |
+| `tools.py` | `load_data()`, the paired t-test, the Central Limit Theorem demo |
+| `keras_part.ipynb` | part I: the Keras network, run on our computer / Colab → `results/` |
+| `data/` | our measurements |
+| `results/` | the Keras learning curve, scores and model |
+
+## Who did what
+| Member (first name) | What |
+|---|---|
+| TODO | |
+| TODO | |
+| TODO | |
+
+## AI log
+| Tool | What we asked | What was wrong / what we changed |
+|---|---|---|
+| Claude | Build the website, tools.py and the Keras notebook from our plan | TODO |

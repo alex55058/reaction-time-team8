@@ -1,0 +1,93 @@
+"""tools.py - our data and helper functions (Team 8, Topic 2: reaction time).
+
+app.py and keras_part.ipynb both use load_data(), so the website and the Keras network
+work on exactly the same clean data.
+"""
+import numpy as np
+import pandas as pd
+from scipy import stats
+
+DATA_FILE = "data/reaction_times.csv"
+TOO_FAST_MS = 100     # faster than 100 ms = clicked before the signal (humans need ~150 ms to react)
+TOO_SLOW_MS = 1000    # slower than 1 s = not a reaction any more (looked away, missed the signal)
+FEATURES = ["other_hand", "distraction", "attempt"]
+TARGET = "time_ms"
+
+
+def load_data(path=DATA_FILE, return_report=False):
+    """Read the raw measurements, clean them, return one clean table (one row = one measurement).
+
+    Steps (each one is counted in the report):
+        1. read the CSV and keep only our 6 columns
+        2. text columns: remove spaces, lower case ("Dominant " -> "dominant")
+        3. time_ms -> a number; empty cells / typos ("2O5") -> NaN -> removed
+        4. remove impossible times: < 100 ms (too early) or > 1000 ms (not a reaction)
+        5. new 0/1 columns for the model: other_hand, distraction
+
+    Args:
+        path (str): the raw CSV file
+        return_report (bool): if True, also return a dict with how many rows each step removed
+
+    Returns:
+        pd.DataFrame (and the report dict if return_report=True)
+
+    Raises:
+        ValueError: if a hand or condition value is not one we know
+    """
+    raw = pd.read_csv(path)                                          # 1. read
+    report = {"rows_raw": len(raw)}
+    data = raw[["person", "hand", "condition", "block", "attempt", "time_ms"]].copy()
+
+    for column in ["person", "hand", "condition"]:                   # 2. clean the text
+        data[column] = data[column].astype(str).str.strip().str.lower()
+    unknown_hand = set(data["hand"]) - {"dominant", "other"}
+    unknown_condition = set(data["condition"]) - {"silence", "distraction"}
+    if unknown_hand or unknown_condition:
+        raise ValueError(f"unknown values: hand {unknown_hand}, condition {unknown_condition}")
+
+    data["time_ms"] = pd.to_numeric(data["time_ms"], errors="coerce")   # 3. text -> number
+    missing = data["time_ms"].isna()
+    report["removed_missing"] = int(missing.sum())
+    data = data[~missing]
+
+    impossible = (data["time_ms"] < TOO_FAST_MS) | (data["time_ms"] > TOO_SLOW_MS)   # 4. impossible times
+    report["removed_too_fast"] = int((data["time_ms"] < TOO_FAST_MS).sum())
+    report["removed_too_slow"] = int((data["time_ms"] > TOO_SLOW_MS).sum())
+    data = data[~impossible]
+
+    data["other_hand"] = (data["hand"] == "other").astype(int)          # 5. 0/1 columns for the model
+    data["distraction"] = (data["condition"] == "distraction").astype(int)
+    data["person"] = data["person"].str.capitalize()
+    data = data.astype({"block": int, "attempt": int}).reset_index(drop=True)
+    report["rows_clean"] = len(data)
+
+    return (data, report) if return_report else data
+
+
+def paired_test(data, column, a, b):
+    """Paired t-test: the SAME person, the same other setting and the same attempt number, a vs b.
+
+    Example: paired_test(data, "hand", "dominant", "other") compares each dominant-hand attempt
+    with the other-hand attempt of the same person, same condition, same attempt number.
+
+    Returns:
+        dict {"n_pairs", "mean_a", "mean_b", "mean_difference", "t", "p_value"}
+    """
+    keys = ["person", "condition" if column == "hand" else "hand", "attempt"]
+    wide = data.pivot_table(index=keys, columns=column, values=TARGET).dropna()   # one row = one pair
+    result = stats.ttest_rel(wide[b], wide[a])
+    return {"n_pairs": len(wide), "mean_a": wide[a].mean(), "mean_b": wide[b].mean(),
+            "mean_difference": (wide[b] - wide[a]).mean(), "t": result.statistic, "p_value": result.pvalue}
+
+
+def clt_demo(data, n=5, repeats=1000, seed=0):
+    """Central Limit Theorem: single attempts vs the mean of n random attempts, repeated many times.
+
+    Returns:
+        (singles, means): two NumPy arrays of length `repeats`
+    """
+    rng = np.random.default_rng(seed)
+    times = data[TARGET].to_numpy()
+    singles = rng.choice(times, size=repeats)
+    means = rng.choice(times, size=(repeats, n)).mean(axis=1)
+    return singles, means
