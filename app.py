@@ -81,7 +81,8 @@ table.plot.bar(ax=ax, rot=0)
 ax.set_xlabel("person")
 ax.set_ylabel("mean reaction time (ms)")
 ax.set_title("Hand × condition, for each person")
-ax.legend(title="hand, condition", fontsize=8)
+ax.set_ylim(0, table.max().max() * 1.35)                           # free space above the bars for the legend
+ax.legend(title="hand, condition", fontsize=8, ncol=2, loc="upper center")
 st.pyplot(fig)
 
 who = st.selectbox("Practice: whose attempts?", ["everybody"] + sorted(data["person"].unique()))   # chart 3 + widget
