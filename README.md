@@ -23,6 +23,7 @@ Website: https://reaction-time-team8.streamlit.app
 | Lukasz | other, distraction | other, silence | dominant, distraction | dominant, silence |
 | Dzmitru | other, silence | other, distraction | dominant, silence | dominant, distraction |
 
+- Before block 1, everybody does 5 practice clicks with the hand of block 1 (not recorded in the data).
 - Every attempt is written down, also the bad ones (they are removed later by a rule, not by hand).
 
 ## Data
