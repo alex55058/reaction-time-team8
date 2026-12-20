@@ -34,7 +34,7 @@ def train_model(data):
 data, report = get_data()
 
 st.title("⏱️ What changes your reaction time: the hand, a distraction or practice?")
-st.caption("Final project · Introduction to Python and ML · Team 8: Alex, Lukasz, Dzmitru")
+st.caption("Final project · Introduction to Python and ML · Team 8: Alex, Lukasz, Dzmitry")
 
 if len(data) < 40:                      # the sheet is not filled in yet -> a clear message instead of a crash
     st.error(f"Only {len(data)} valid measurements in data/reaction_times.csv - fill in the time_ms column first.")
@@ -52,7 +52,7 @@ the dominant hand is faster, a distraction makes us slower, and we get a bit fas
 # ---------------------------------------------------------------- 2. the data (2 min)
 st.header("2️⃣ Our data")
 st.markdown(f"""
-We ran **one experiment**: an online reaction-time test. All three of us used the same computer. Each of us did
+We ran **one experiment**: an online reaction-time test. Alex and Lukasz used the same computer, Dzmitry used his own laptop. Each of us did
 **2 hands × 2 conditions (silence / somebody talking to us) × 15 attempts = 60 measurements**,
 in 4 blocks. **The order of the blocks was different for each person**, so that practice does not
 always help the same hand or condition.
@@ -194,8 +194,8 @@ st.metric("The model predicts", f"{model.predict(new_row)[0]:.0f} ms")
 st.header("6️⃣ Is our result real?")
 st.markdown(f"""
 - **Limitations of our data:** only **{data['person'].nunique()} people**, all students,
-  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay to every time, but it
-  is the same for all of us, because we used the same computer. Our paired tests compare each person only with themselves.
+  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay to every time, and Dzmitry
+  used a different laptop than Alex and Lukasz, so a part of the difference between people can come from the computer. Our paired tests compare each person only with themselves.
   Lukasz had to measure twice: his first screenshots were incomplete, so we did not use them. His final block order was 4, 1, 2, 3.
 - **Limitations of our model:** it only knows 3 things (hand, distraction, attempt). It does not know the person, and it
   assumes practice is a straight line (in reality people improve fast at first, then stop).
