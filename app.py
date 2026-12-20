@@ -52,7 +52,7 @@ the dominant hand is faster, a distraction makes us slower, and we get a bit fas
 # ---------------------------------------------------------------- 2. the data (2 min)
 st.header("2️⃣ Our data")
 st.markdown(f"""
-We ran **one experiment**: an online reaction-time test, each person on their own computer. Each of us did
+We ran **one experiment**: an online reaction-time test. Each person kept the same computer for all 4 blocks. Each of us did
 **2 hands × 2 conditions (silence / somebody talking to us) × 15 attempts = 60 measurements**,
 in 4 blocks. **The order of the blocks was different for each person**, so that practice does not
 always help the same hand or condition.
@@ -190,9 +190,10 @@ st.metric("The model predicts", f"{model.predict(new_row)[0]:.0f} ms")
 # ---------------------------------------------------------------- 6. is our result real? (1.5 min)
 st.header("6️⃣ Is our result real?")
 st.markdown(f"""
-- **Limitations of our data:** only **{data['person'].nunique()} people**, all students, each on their own computer,
-  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay, different on each
+- **Limitations of our data:** only **{data['person'].nunique()} people**, all students,
+  one website - we cannot say much about *all* people. The screen, mouse and browser can add a small delay, different on each
   computer, so we should not compare people with each other. Our paired tests compare each person only with themselves.
+  Lukasz had to measure twice: his first screenshots were incomplete, so we did not use them. His final block order was 4, 1, 2, 3.
 - **Limitations of our model:** it only knows 3 things (hand, distraction, attempt). It does not know the person, and it
   assumes practice is a straight line (in reality people improve fast at first, then stop).
 - **What surprised us:** we are slower than we expected: our average reaction time is **{data[TARGET].mean():.0f} ms**.

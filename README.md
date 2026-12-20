@@ -12,7 +12,7 @@ Website: https://reaction-time-team8.streamlit.app
 3. You get a little faster with every attempt (practice), mostly in the first attempts.
 
 ## Experiment protocol
-- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. Each person uses their own computer, and keeps the same computer, browser and mouse for all 4 blocks.
+- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. Each person keeps the same computer, browser and mouse for all 4 blocks (Alex and Lukasz: Alex's computer).
 - Each person: 2 hands × 2 conditions × 15 attempts = **60 measurements**, in **4 blocks of 15**.
 - Distraction = somebody talks to you (asks questions, in the room or on a call) during the whole block. Silence = nobody talks.
 - **The block order is different for each person**, so that practice does not always help the same hand or condition:
@@ -23,8 +23,9 @@ Website: https://reaction-time-team8.streamlit.app
 | Lukasz | other, distraction | other, silence | dominant, distraction | dominant, silence |
 | Dzmitru | other, silence | other, distraction | dominant, silence | dominant, distraction |
 
+- **What went differently for Lukasz:** his first try, on his own computer, had missing and duplicated screenshots, so we did not use it and he did all 4 blocks again on Alex's computer. The order he really did them in was: block 4, 1, 2, 3, and he did no separate practice clicks before block 4.
 - After every 5 valid attempts the site shows only their average, not the 5th time. We calculate it: 5th time = 5 × average - the sum of the other 4 (exact to about 2-3 ms, because the average is rounded).
-- Before block 1, everybody does 5 practice clicks with the hand of block 1 (not recorded in the data).
+- Plan: 5 practice clicks before the first block, with the same hand (not recorded in the data).
 - Every attempt is written down, also the bad ones (they are removed later by a rule, not by hand).
 
 ## Data
@@ -48,11 +49,11 @@ Collected by us on TODO date. Minimum 180 measurements (3 people × 60).
 | Member (first name) | What |
 |---|---|
 | Alex | GitHub repository and website (with Claude), measured own 60 reaction times |
-| Lukasz | prompts for the AI |
+| Lukasz | prompts for the AI, measured own 60 reaction times |
 | Dzmitru | prompts for the AI |
 
 ## AI log
 | Tool | What we asked | What was wrong / what we changed |
 |---|---|---|
 | Claude | Build the website, tools.py and the Keras notebook from our plan | It told us to ignore the "average" screen of the test, but every 5th time is hidden behind it. We changed the protocol and calculate the 5th time. |
-| Claude | Read Alex's times from the test page and write them in the CSV | The 5th time of each round is calculated, not read from the screen |
+| Claude | Read Alex's and Lukasz's times from the test page and write them in the CSV | The 5th time of each round is calculated, not read from the screen |
