@@ -47,11 +47,12 @@ Collected by us on TODO date. Minimum 180 measurements (3 people × 60).
 ## Who did what
 | Member (first name) | What |
 |---|---|
-| Alex | TODO |
-| Lukasz | TODO |
-| Dzmitru | TODO |
+| Alex | GitHub repository and website (with Claude), measured own 60 reaction times |
+| Lukasz | prompts for the AI |
+| Dzmitru | prompts for the AI |
 
 ## AI log
 | Tool | What we asked | What was wrong / what we changed |
 |---|---|---|
-| Claude | Build the website, tools.py and the Keras notebook from our plan | TODO |
+| Claude | Build the website, tools.py and the Keras notebook from our plan | It told us to ignore the "average" screen of the test, but every 5th time is hidden behind it. We changed the protocol and calculate the 5th time. |
+| Claude | Read Alex's times from the test page and write them in the CSV | The 5th time of each round is calculated, not read from the screen |

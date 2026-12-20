@@ -195,7 +195,9 @@ st.markdown(f"""
   computer, so we should not compare people with each other. Our paired tests compare each person only with themselves.
 - **Limitations of our model:** it only knows 3 things (hand, distraction, attempt). It does not know the person, and it
   assumes practice is a straight line (in reality people improve fast at first, then stop).
-- **What surprised us:** TODO
-- **What the AI got wrong (and how we noticed):** TODO
+- **What surprised us:** we are slower than we expected: our average reaction time is **{data[TARGET].mean():.0f} ms**.
+- **What the AI got wrong (and how we noticed):** it told us to ignore the "average" screen of the test. A practice round
+  showed that the website hides every 5th time behind this average. We changed the protocol and now calculate
+  the 5th time: 5 × average - the sum of the other 4.
 - **With more time we would:** test more people, measure on different days, and add the person to the model.
 """)
