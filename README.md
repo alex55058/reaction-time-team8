@@ -8,13 +8,13 @@ Website: https://reaction-time-team8.streamlit.app
 
 **Hypothesis:**
 1. The dominant hand is faster than the other hand.
-2. A distraction (a teammate talking to you) makes you slower.
+2. A distraction (somebody talking to you) makes you slower.
 3. You get a little faster with every attempt (practice), mostly in the first attempts.
 
 ## Experiment protocol
-- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. Same computer, same browser, same mouse for everybody.
+- Test: [Human Benchmark - Reaction Time Test](https://humanbenchmark.com/tests/reactiontime). It shows the time in ms after every attempt; we write down each one. Each person uses their own computer, and keeps the same computer, browser and mouse for all 4 blocks.
 - Each person: 2 hands × 2 conditions × 15 attempts = **60 measurements**, in **4 blocks of 15**.
-- Distraction = a teammate talks to you (asks questions) during the whole block. Silence = nobody talks.
+- Distraction = somebody talks to you (asks questions, in the room or on a call) during the whole block. Silence = nobody talks.
 - **The block order is different for each person**, so that practice does not always help the same hand or condition:
 
 | Person | Block 1 | Block 2 | Block 3 | Block 4 |
