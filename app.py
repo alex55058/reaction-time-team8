@@ -52,13 +52,13 @@ the dominant hand is faster, a distraction makes us slower, and we get a bit fas
 # ---------------------------------------------------------------- 2. the data (2 min)
 st.header("2️⃣ Our data")
 st.markdown(f"""
-We ran **one experiment**: an online reaction-time test. Each person kept the same computer for all 4 blocks. Each of us did
+We ran **one experiment**: an online reaction-time test. All three of us used the same computer. Each of us did
 **2 hands × 2 conditions (silence / somebody talking to us) × 15 attempts = 60 measurements**,
 in 4 blocks. **The order of the blocks was different for each person**, so that practice does not
 always help the same hand or condition.
 
 **Cleaning** (`load_data()` in tools.py): {report['rows_raw']} rows in the raw file →
-{report['removed_missing']} empty / not a number, {report['removed_too_fast']} faster than {TOO_FAST_MS} ms
+{report['removed_missing']} not a number (early clicks, written as x), {report['removed_too_fast']} faster than {TOO_FAST_MS} ms
 (clicked before the signal), {report['removed_too_slow']} slower than {TOO_SLOW_MS} ms (missed the signal) →
 **{report['rows_clean']} clean measurements**.
 """)
@@ -173,7 +173,9 @@ A possible reason: {reason} We have only {len(X_test)} test measurements, so a s
 **Which one can we explain better?** The linear regression: every coefficient is a number of milliseconds.
 
 **Is the network overfitting?** It is, if the training loss (dots) keeps going down while the validation loss (line)
-goes up. On our learning curve: TODO
+goes up. On our learning curve both losses fall fast in the first 35 epochs. After that the validation loss stays almost
+flat (only a very small rise at the end), so we see **no clear overfitting**. The validation loss is even lower than the
+training loss: one reason is Dropout, which is switched on only during training.
 """)
 else:
     st.warning("No Keras results yet: run keras_part.ipynb - it saves results/keras_results.json and the learning curve.")
@@ -191,8 +193,8 @@ st.metric("The model predicts", f"{model.predict(new_row)[0]:.0f} ms")
 st.header("6️⃣ Is our result real?")
 st.markdown(f"""
 - **Limitations of our data:** only **{data['person'].nunique()} people**, all students,
-  one website - we cannot say much about *all* people. The screen, mouse and browser can add a small delay, different on each
-  computer, so we should not compare people with each other. Our paired tests compare each person only with themselves.
+  one website - we cannot say much about *all* people. The screen, mouse and browser add a small delay to every time, but it
+  is the same for all of us, because we used the same computer. Our paired tests compare each person only with themselves.
   Lukasz had to measure twice: his first screenshots were incomplete, so we did not use them. His final block order was 4, 1, 2, 3.
 - **Limitations of our model:** it only knows 3 things (hand, distraction, attempt). It does not know the person, and it
   assumes practice is a straight line (in reality people improve fast at first, then stop).
